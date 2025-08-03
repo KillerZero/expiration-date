@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>食品保质期管理</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4caf50">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="保质期管理">
+    <link rel="apple-touch-icon" href="favicon.svg">
+</head>
+<body>
+    <div class="app-container">
+        <div class="app-header">
+            <h1>食品保质期管理</h1>
+            <div class="summary-container">
+                <span>即将过期: </span>
+                <span id="expiring-count">0</span>
+            </div>
+        </div>
+        
+        <div class="add-food-form">
+            <h2>添加新食品</h2>
+            <div class="form-group">
+                <label for="food-name">食品名称:</label>
+                <input type="text" id="food-name" placeholder="输入食品名称" required>
+            </div>
+            <div class="form-group">
+                <label for="expiry-date">保质期截止日期:</label>
+                <input type="date" id="expiry-date" required>
+            </div>
+            <div class="form-group">
+                <label for="reminder-days">提前提醒天数:</label>
+                <input type="number" id="reminder-days" min="1" max="30" value="5" required>
+                <small class="form-hint">设置在食品过期前多少天开始提醒</small>
+            </div>
+            <button id="add-food-btn">添加食品</button>
+        </div>
+        
+        <div class="food-list-container">
+            <h2>食品列表</h2>
+            <div class="filter-controls">
+                <button id="all-btn" class="filter-btn active">全部</button>
+                <button id="expiring-btn" class="filter-btn">即将过期</button>
+                <button id="expired-btn" class="filter-btn">已过期</button>
+            </div>
+            <div id="food-list" class="food-list">
+                <!-- 食品项将通过JavaScript动态添加 -->
+            </div>
+        </div>
+        
+        <div id="notifications" class="notifications">
+            <!-- 通知将通过JavaScript动态添加 -->
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
